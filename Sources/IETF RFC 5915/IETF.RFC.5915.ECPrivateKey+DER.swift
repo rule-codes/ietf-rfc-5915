@@ -24,7 +24,10 @@ extension IETF.RFC.`5915`.ECPrivateKey: ISO.`8825`.DER.ImplicitlyTaggable {
                 guard bits.paddingBits == 0 else {
                     throw ISO.`8824`.Error.invalidASN1Object(reason: "An ECPoint fills whole octets of the publicKey")
                 }
-                return try IETF.RFC.`5915`.point(octets: bits.bytes, curve: parameters)
+                if let parameters {
+                    return try IETF.RFC.`5480`.ECPoint(octets: bits.bytes, curve: parameters)
+                }
+                return try IETF.RFC.`5480`.ECPoint(octets: bits.bytes)
             }
             return Self(version: version, privateKey: Array(privateKey.bytes), parameters: parameters, publicKey: publicKey)
         }
@@ -40,29 +43,6 @@ extension IETF.RFC.`5915`.ECPrivateKey: ISO.`8825`.DER.ImplicitlyTaggable {
             if let publicKey = self.publicKey {
                 try coder.serialize(ISO.`8824`.BitString(bytes: publicKey.octets[...]), explicitlyTaggedWithTagNumber: 1, tagClass: .contextSpecific)
             }
-        }
-    }
-}
-
-extension IETF.RFC.`5915` {
-    static func point(octets: ArraySlice<UInt8>, curve: IETF.RFC.`5480`.Curve?) throws(ISO.`8824`.Error) -> IETF.RFC.`5480`.ECPoint {
-        if let curve {
-            return try IETF.RFC.`5480`.ECPoint(octets: octets, curve: curve)
-        }
-        let coordinates = Array(octets.dropFirst())
-        switch octets.first {
-        case 0x04 where !coordinates.isEmpty && coordinates.count.isMultiple(of: 2):
-            let size = coordinates.count / 2
-            return .uncompressed(x: Array(coordinates[..<size]), y: Array(coordinates[size...]))
-
-        case 0x02 where !coordinates.isEmpty:
-            return .compressed(x: coordinates, parity: .even)
-
-        case 0x03 where !coordinates.isEmpty:
-            return .compressed(x: coordinates, parity: .odd)
-
-        default:
-            throw ISO.`8824`.Error.invalidASN1Object(reason: "An ECPoint is 0x04 with two coordinates of one size, or 0x02 or 0x03 with one")
         }
     }
 }

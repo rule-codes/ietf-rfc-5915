@@ -131,7 +131,7 @@ extension `IETF.RFC.5915 Tests`.`ECPrivateKey` {
     @Test
     func `A public point that is not an ECPoint is refused`() {
         for encoding in [[UInt8](), [0x04], [0x04, 0x01, 0x02, 0x03], [0x05, 0x01]] {
-            #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5915`.point(octets: encoding[...], curve: nil) }
+            #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5480`.ECPoint(octets: encoding) }
         }
     }
 }
