@@ -1,6 +1,6 @@
 # ietf-rfc-5915
 
-Use this package when you need an elliptic-curve private key, as RFC 5915 defines it: the ECPrivateKey of the PEM label EC PRIVATE KEY, with its named curve and its public point.
+Use this package when you need an elliptic-curve private key, as RFC 5915 defines it: ECPrivateKey, with its named curve and its public point.
 
 Class: standard.
 
