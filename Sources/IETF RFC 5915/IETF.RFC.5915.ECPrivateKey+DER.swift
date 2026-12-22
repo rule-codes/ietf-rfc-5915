@@ -36,12 +36,12 @@ extension IETF.RFC.`5915`.ECPrivateKey: ISO.`8825`.DER.ImplicitlyTaggable {
     public func serialize(into coder: inout ISO.`8825`.DER.Serializer, withIdentifier identifier: ISO.`8824`.Identifier) throws(ISO.`8824`.Error) {
         try coder.appendConstructedNode(identifier: identifier) { (coder: inout ISO.`8825`.DER.Serializer) throws(ISO.`8824`.Error) in
             try coder.serialize(self.version.number)
-            try coder.serialize(ISO.`8824`.OctetString(contentBytes: self.privateKey[...]))
+            try coder.serialize(ISO.`8824`.OctetString(contentBytes: ArraySlice(self.privateKey)))
             if let parameters = self.parameters {
                 try coder.serialize(parameters.objectIdentifier, explicitlyTaggedWithTagNumber: 0, tagClass: .contextSpecific)
             }
             if let publicKey = self.publicKey {
-                try coder.serialize(ISO.`8824`.BitString(bytes: publicKey.octets[...]), explicitlyTaggedWithTagNumber: 1, tagClass: .contextSpecific)
+                try coder.serialize(ISO.`8824`.BitString(bytes: ArraySlice(publicKey.octets)), explicitlyTaggedWithTagNumber: 1, tagClass: .contextSpecific)
             }
         }
     }
