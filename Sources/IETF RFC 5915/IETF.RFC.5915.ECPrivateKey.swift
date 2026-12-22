@@ -1,7 +1,7 @@
 public import IETF_RFC_5480
 
 extension IETF.RFC.`5915` {
-    @frozen public struct ECPrivateKey: Hashable, Sendable {
+    @frozen public struct ECPrivateKey: Hashable {
         public var version: IETF.RFC.`5915`.ECPrivateKey.Version
 
         public var privateKey: [UInt8]
