@@ -23,7 +23,7 @@ func octets(_ hex: String) -> [UInt8] {
     return result
 }
 
-func der(_ value: some ISO.`8825`.DER.Serializable) throws(ISO.`8824`.Error) -> [UInt8] {
+func der<Value: ISO.`8825`.DER.Serializable>(_ value: Value) throws(Value.Failure) -> [UInt8] {
     var serializer = ISO.`8825`.DER.Serializer()
     try serializer.serialize(value)
     return serializer.serializedBytes
