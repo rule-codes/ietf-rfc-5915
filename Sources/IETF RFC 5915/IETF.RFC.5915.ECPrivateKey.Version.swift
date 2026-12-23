@@ -1,4 +1,4 @@
-import ISO_8824
+import ISO_8824_1
 
 extension IETF.RFC.`5915`.ECPrivateKey {
     @frozen public enum Version: Hashable, CaseIterable {
@@ -13,9 +13,9 @@ extension IETF.RFC.`5915`.ECPrivateKey.Version {
         }
     }
 
-    init(_ number: Int) throws(ISO.`8824`.Error) {
+    init(_ number: Int) throws(ISO.`8824`.`1`.Error) {
         guard let version = Self.allCases.first(where: { $0.number == number }) else {
-            throw ISO.`8824`.Error.invalidASN1Object(reason: "ECPrivateKey has version 1 (ecPrivkeyVer1), not \(number)")
+            throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "ECPrivateKey has version 1 (ecPrivkeyVer1), not \(number)")
         }
         self = version
     }

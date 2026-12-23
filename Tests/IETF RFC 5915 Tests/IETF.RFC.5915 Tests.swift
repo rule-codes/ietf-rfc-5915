@@ -1,6 +1,6 @@
 import IETF_RFC_5480
-import ISO_8824
-import ISO_8825
+import ISO_8824_1
+import ISO_8825_1
 import Testing
 
 @testable import IETF_RFC_5915
@@ -23,8 +23,8 @@ func octets(_ hex: String) -> [UInt8] {
     return result
 }
 
-func der<Value: ISO.`8825`.DER.Serializable>(_ value: Value) throws(Value.Failure) -> [UInt8] {
-    var serializer = ISO.`8825`.DER.Serializer()
+func der<Value: ISO.`8825`.`1`.DER.Serializable>(_ value: Value) throws(Value.Failure) -> [UInt8] {
+    var serializer = ISO.`8825`.`1`.DER.Serializer()
     try serializer.serialize(value)
     return serializer.serializedBytes
 }
@@ -105,19 +105,19 @@ extension `IETF.RFC.5915 Tests`.`ECPrivateKey` {
     func `Version 2 is refused`() {
         var encoded = p256
         encoded[4] = 0x02
-        #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5915`.ECPrivateKey(derEncoded: encoded) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5915`.ECPrivateKey(derEncoded: encoded) }
     }
 
     @Test
     func `An empty privateKey is refused`() {
-        #expect(throws: ISO.`8824`.Error.self) {
+        #expect(throws: ISO.`8824`.`1`.Error.self) {
             try IETF.RFC.`5915`.ECPrivateKey(derEncoded: octets("3005020101" + "0400"))
         }
     }
 
     @Test
     func `implicitCurve in the parameters is refused`() {
-        #expect(throws: ISO.`8824`.Error.self) {
+        #expect(throws: ISO.`8824`.`1`.Error.self) {
             try IETF.RFC.`5915`.ECPrivateKey(derEncoded: octets("30290201010420") + p256Scalar + octets("a0020500"))
         }
     }
@@ -125,13 +125,13 @@ extension `IETF.RFC.5915 Tests`.`ECPrivateKey` {
     @Test
     func `A public point of the wrong size for the named curve is refused`() throws {
         let key = IETF.RFC.`5915`.ECPrivateKey(privateKey: p256Scalar, parameters: .secp384r1, publicKey: .uncompressed(x: p256X, y: p256Y))
-        #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5915`.ECPrivateKey(derEncoded: der(key)) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5915`.ECPrivateKey(derEncoded: der(key)) }
     }
 
     @Test
     func `A public point that is not an ECPoint is refused`() {
         for encoding in [[UInt8](), [0x04], [0x04, 0x01, 0x02, 0x03], [0x05, 0x01]] {
-            #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5480`.ECPoint(octets: encoding) }
+            #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5480`.ECPoint(octets: encoding) }
         }
     }
 }
@@ -141,6 +141,6 @@ extension `IETF.RFC.5915 Tests`.`Version` {
     func `ecPrivkeyVer1 is version 1`() throws {
         #expect(IETF.RFC.`5915`.ECPrivateKey.Version.ecPrivkeyVer1.number == 1)
         #expect(try IETF.RFC.`5915`.ECPrivateKey.Version(1) == .ecPrivkeyVer1)
-        #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5915`.ECPrivateKey.Version(0) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5915`.ECPrivateKey.Version(0) }
     }
 }
