@@ -129,6 +129,13 @@ extension `IETF.RFC.5915 Tests`.`ECPrivateKey` {
     }
 
     @Test
+    func `A publicKey whose bits do not fill whole octets is refused`() {
+        var encoded = p256
+        encoded[encoded.count - 66] = 0x01
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5915`.ECPrivateKey(derEncoded: encoded) }
+    }
+
+    @Test
     func `A public point that is not an ECPoint is refused`() {
         for encoding in [[UInt8](), [0x04], [0x04, 0x01, 0x02, 0x03], [0x05, 0x01]] {
             #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5480`.ECPoint(octets: encoding) }
