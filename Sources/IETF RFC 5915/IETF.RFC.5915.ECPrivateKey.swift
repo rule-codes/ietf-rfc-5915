@@ -1,3 +1,4 @@
+internal import CPU
 public import IETF_RFC_5480
 
 extension IETF.RFC.`5915` {
@@ -16,6 +17,7 @@ extension IETF.RFC.`5915` {
             parameters: IETF.RFC.`5480`.Curve? = nil,
             publicKey: IETF.RFC.`5480`.ECPoint? = nil
         ) {
+            CPU.Secret.mark(privateKey.span.bytes)
             self.version = version
             self.privateKey = privateKey
             self.parameters = parameters

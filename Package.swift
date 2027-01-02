@@ -19,6 +19,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-8824-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8825-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5480", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
     ],
     targets: [
         .target(
@@ -28,6 +29,7 @@ let package = Package(
                 .product(name: "ISO 8824-1", package: "iso-8824-1"),
                 .product(name: "ISO 8825-1", package: "iso-8825-1"),
                 .product(name: "IETF RFC 5480", package: "ietf-rfc-5480"),
+                .product(name: "CPU", package: "cpu"),
             ]
         ),
         .testTarget(
